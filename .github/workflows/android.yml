@@ -22,14 +22,17 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.9'
 
       - name: Check project files
         run: |
-          echo "Project files:"
+          echo "Root files:"
           ls -la
           echo "App files:"
           ls -la app
+
+      - name: Verify Android Gradle Plugin
+        run: gradle :app:tasks --all
 
       - name: Build APK
         run: gradle :app:assembleDebug --stacktrace
